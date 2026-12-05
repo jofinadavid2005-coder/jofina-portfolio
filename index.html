@@ -4,30 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jofina P J – Portfolio</title>
+<meta name="description" content="Portfolio of Jofina P J, final-year B.E. Computer Science and Engineering student: web and Android projects, internships and certifications.">
 <style>
-:root{--ink:#22382D;--muted:#53705F;--green:#3B7A57;--line:#D3E7D9;--tint:#DCEFE2;--bg:#F5FAF6}
+:root{
+  --ink:#2A3D33;--muted:#5C7767;--green:#35785A;--line:#CFE8D9;--tint:#E3F4E9;--bg:#F7FCF8;
+  --card:#FFFFFF;--hi:#FFEADE;--hi-line:#F4BFA2;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#E6F1EA;--muted:#A3BDAC;--green:#8ED3A9;--line:#2D4237;--tint:#1C2E24;--bg:#131D17;
+    --card:#19271F;--hi:#3A2A22;--hi-line:#D9A184;
+  }
+}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
 a{color:var(--green)}
-a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-header{padding:64px 0 40px;background:var(--tint)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+header{padding:64px 0 36px;background:var(--tint)}
 h1{font-size:clamp(2.4rem,8vw,3.6rem);letter-spacing:-.02em;line-height:1.1}
-header p{margin-top:12px;color:var(--muted);max-width:50ch}
+header p{margin-top:12px;color:var(--muted);max-width:52ch}
 header p.traits{color:var(--ink);font-weight:600}
 .links{margin-top:18px}
-.links a{margin-right:18px;font-weight:700}
-section{padding:30px 0;border-top:1px solid var(--line)}
+.links a{margin-right:18px;font-weight:700;display:inline-block}
+nav{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+nav a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.92rem;text-decoration:none;color:var(--ink)}
+nav a:hover{border-color:var(--green)}
+
+section{padding:32px 0;border-top:1px solid var(--line)}
 main section:first-child{border-top:none}
 h2{font-size:1.3rem;margin-bottom:14px}
 h3{font-size:1.05rem}
 .meta{color:var(--muted);font-size:.95rem}
-.item+.item{margin-top:16px}
+.item+.item{margin-top:18px}
 ul{margin-left:1.1em}
 li+li{margin-top:5px}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--tint);border-radius:999px;padding:4px 14px;font-size:.92rem}
-.soon{margin-top:16px;padding:12px 16px;border:2px dashed var(--line);border-radius:10px;color:var(--muted)}
+.skillgroup+.skillgroup{margin-top:16px}
+.skillgroup h3{margin-bottom:8px;font-size:.98rem;color:var(--muted);font-weight:600}
+
+.feature{background:var(--hi);border:2px solid var(--hi-line);border-radius:12px;padding:18px 20px}
+.feature h2{margin-bottom:6px}
+.feature .tag{display:inline-block;font-weight:700;font-size:.85rem;margin-bottom:8px}
+
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-bottom:2px}
+.card p{margin-top:8px}
+.stack{color:var(--muted);font-size:.92rem}
+.card .go{display:inline-block;margin-top:10px;font-weight:700}
+.badge{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;background:var(--tint);color:var(--ink);border-radius:999px;padding:1px 10px;vertical-align:middle}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar p{color:var(--muted);font-size:.95rem}
+button{font:inherit;font-size:.92rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--green)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:inside}
+summary .count{color:var(--muted);font-weight:400;font-size:.92rem;margin-left:6px}
+details ul{padding-bottom:14px}
+details .note{color:var(--muted);font-size:.92rem;padding-bottom:14px;margin-left:1.1em}
+details .note+ul{margin-top:-6px}
+
+.total{margin-top:18px;color:var(--muted);font-size:.95rem}
 footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 </style>
 </head>
@@ -43,66 +89,325 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <a href="https://www.linkedin.com/in/jofina-p-j-74817b341" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/jofinadavid2005-coder" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <nav aria-label="Page sections">
+      <a href="#highlight">Highlight</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#internships">Internships</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#languages">Languages</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
 
-<section>
-  <h2>Skills</h2>
-  <div class="chips">
-    <span>C</span><span>Python</span><span>Kotlin</span><span>HTML</span><span>CSS</span>
-    <span>Android Studio</span><span>Figma</span><span>MySQL</span><span>DSA</span><span>OOP</span>
-    <span>Networking basics</span><span>Cybersecurity basics</span><span>Git &amp; GitHub</span>
+<section id="highlight">
+  <div class="feature">
+    <span class="tag">Featured achievement</span>
+    <h2>Applied Cybersecurity Programme</h2>
+    <p>Certificate of Participation for a hands-on skill development programme. Topic: Applied Cyber Security and Sketcher Solutions (2026).</p>
   </div>
 </section>
 
-<section>
-  <h2>Projects</h2>
-  <h3>Smart Student Management System</h3>
-  <p class="meta">Ongoing · Web application</p>
-  <p style="margin-top:8px">A web app to manage student details, attendance, and marks, reducing manual paperwork.</p>
-  <p class="soon">More projects coming soon.</p>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skillgroup">
+    <h3>Programming</h3>
+    <div class="chips"><span>C</span><span>Python</span><span>Kotlin</span></div>
+  </div>
+  <div class="skillgroup">
+    <h3>Web</h3>
+    <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST API</span><span>JSON</span></div>
+  </div>
+  <div class="skillgroup">
+    <h3>Tools and database</h3>
+    <div class="chips"><span>VS Code</span><span>Android Studio</span><span>Figma</span><span>Canva</span><span>Git &amp; GitHub</span><span>MySQL</span></div>
+  </div>
+  <div class="skillgroup">
+    <h3>Core concepts</h3>
+    <div class="chips"><span>DSA</span><span>OOP</span><span>DBMS</span><span>Networking basics</span><span>Cybersecurity basics</span></div>
+  </div>
 </section>
 
-<section>
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+
+    <article class="card">
+      <h3>Password Strength Checker</h3>
+      <p class="stack">HTML, CSS, JavaScript</p>
+      <p>Rates passwords in real time using length, character variety and common-password checks, with tips to improve them. Everything runs in the browser, and nothing is sent or stored.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/password-checker/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>Weather App</h3>
+      <p class="stack">HTML, CSS, JavaScript, REST API (Open-Meteo), JSON</p>
+      <p>Fetches live data from the Open-Meteo REST API to show temperature, humidity, wind and a 5-day forecast for any searched city.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/weather-app/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>Expense Tracker</h3>
+      <p class="stack">HTML, CSS, JavaScript</p>
+      <p>Tracks spending by category with a donut chart and running total. Data is saved in the browser.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/expense-tracker/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>To-Do App</h3>
+      <p class="stack">HTML, CSS, JavaScript</p>
+      <p>Task manager with add, complete, delete and filter features. Tasks are saved in the browser using localStorage.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/todo-app/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>Scientific Calculator</h3>
+      <p class="stack">HTML, CSS, JavaScript</p>
+      <p>Responsive calculator with trigonometric, logarithmic and root functions, DEG/RAD mode, keyboard support and calculation history.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/scientific-calculator/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>YouTube Channel Website</h3>
+      <p class="stack">HTML, CSS</p>
+      <p>Website for my YouTube channel with an introduction and a button linking to my videos.</p>
+      <a class="go" href="https://jofinadavid2005-coder.github.io/mywebsite/" target="_blank" rel="noopener">View live project</a>
+    </article>
+
+    <article class="card">
+      <h3>Smart Student Management System <span class="badge">Ongoing</span></h3>
+      <p class="stack">HTML, CSS, JavaScript, MySQL, Python</p>
+      <p>Web application to manage student details, attendance and marks, reducing manual paperwork and making record management easier.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="internships">
   <h2>Internships</h2>
   <div class="item">
     <h3>App Development using Kotlin · 3 weeks</h3>
-    <p class="meta">Sristi Innovative, Kazhakkoottam</p>
-    <p>Built basic Android app screens and features with Kotlin and Android Studio.</p>
+    <p class="meta">Srishti Innovative, Kazhakkoottam · Dec 2025 to Jan 2026</p>
+    <p>Built Android application screens and features with Kotlin and Android Studio.</p>
   </div>
   <div class="item">
     <h3>UI/UX Design · 2 weeks</h3>
-    <p class="meta">Sristi Innovative, Kazhakkoottam</p>
-    <p>Created basic interface designs using Figma.</p>
+    <p class="meta">Srishti Innovative, Kazhakkoottam · Jun to Jul 2025</p>
+    <p>Created user-interface designs using Figma.</p>
+  </div>
+  <div class="item">
+    <h3>IBM Cognos Analytics · 1 month (virtual)</h3>
+    <p class="meta">Adroit Technologies · Mar to Apr 2026</p>
+    <p>Completed a virtual internship on data analytics and dashboards.</p>
+  </div>
+  <div class="item">
+    <h3>Internship offers received</h3>
+    <p class="meta">SkillInf · one-month free online internships in Cybersecurity and in Full Stack Web Development</p>
+    <p>Offer letters received. Completion is not confirmed.</p>
   </div>
 </section>
 
-<section>
+<section id="education">
   <h2>Education</h2>
-  <h3>B.E. Computer Science and Engineering</h3>
-  <p class="meta">Arunachala Hitech Engineering College (Anna University) · 2023 – 2027 · CGPA 8.44</p>
+  <div class="item">
+    <h3>B.E. Computer Science and Engineering (Honours)</h3>
+    <p class="meta">Arunachala Hitech Engineering College (Anna University) · 2023 – 2027 · CGPA 8.44/10 (up to semester VI)</p>
+  </div>
+  <div class="item">
+    <h3>HSC (Class XII)</h3>
+    <p class="meta">L.M.S. Girls Hr. Sec. School, Marthandam · 2022 – 2023 · 75.33%</p>
+  </div>
+  <div class="item">
+    <h3>SSLC (Class X)</h3>
+    <p class="meta">Royal Matriculation Hr. Sec. School, Pacode · 2020 – 2021 · 100%</p>
+  </div>
 </section>
 
-<section>
-  <h2>Certifications</h2>
-  <ul>
-    <li>HTML, CSS, and JavaScript for Beginners – IBM</li>
-    <li>Front End Technologies – IBM</li>
-    <li>Introduction to Cyber Security &amp; Cybercrime – Simplilearn</li>
-    <li>Networking Basics – Cisco Networking Academy</li>
-    <li>CI/CD – DevOps – Infosys Springboard</li>
-  </ul>
+<section id="certifications">
+  <h2>Certifications, internships and achievements</h2>
+  <div class="toolbar">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse all</button>
+    <p>Tap a provider to see its certificates.</p>
+  </div>
+
+  <details open>
+    <summary>Adroit Technologies<span class="count">1</span></summary>
+    <ul><li>Virtual Internship – IBM Cognos Analytics</li></ul>
+  </details>
+
+  <details open>
+    <summary>Infosys Springboard<span class="count">4</span></summary>
+    <ul>
+      <li>Spring REST</li>
+      <li>Spring 5 Basics with Spring Boot</li>
+      <li>Spring Data JPA with Spring Boot</li>
+      <li>Continuous Integration and Delivery (CI/CD) – DevOps</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Cisco Networking Academy<span class="count">1</span></summary>
+    <ul><li>Networking Basics</li></ul>
+  </details>
+
+  <details>
+    <summary>UI/UX Design webinar<span class="count">1</span></summary>
+    <ul><li>Webinar on UI/UX Design</li></ul>
+  </details>
+
+  <details>
+    <summary>MongoDB<span class="count">5</span></summary>
+    <ul>
+      <li>RAG with MongoDB</li>
+      <li>Vector Search Fundamentals</li>
+      <li>AI Agents with MongoDB</li>
+      <li>AI Data Strategy with MongoDB</li>
+      <li>MongoDB Basics for Students</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>IBM<span class="count">2</span></summary>
+    <ul>
+      <li>Introduction to Cognos Analytics</li>
+      <li>HTML, CSS and JavaScript for Beginners</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Simplilearn<span class="count">2</span></summary>
+    <ul>
+      <li>Introduction to Cybersecurity</li>
+      <li>Introduction to Cybercrime</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Kumari Ariviyal Peravai<span class="count">1</span></summary>
+    <ul><li>Certificate of Appreciation – Young Scientist Programme (2018)</li></ul>
+  </details>
+
+  <details>
+    <summary>VPRO Technologies &amp; Vaanam Foundation<span class="count">1</span></summary>
+    <ul><li>Certificate of Participation – Robotics Workshop (2018)</li></ul>
+  </details>
+
+  <details open>
+    <summary>Srishti Innovative<span class="count">3</span></summary>
+    <ul>
+      <li>One-Day Industrial Visit</li>
+      <li>Two-Week Internship – UI/UX Design</li>
+      <li>Three-Week Internship – App Development Using Kotlin</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>National-level technical symposium<span class="count">1</span></summary>
+    <ul><li>Paper Presentation – Blue Futuristic Smart City Technology</li></ul>
+  </details>
+
+  <details>
+    <summary>IBM – Naan Mudhalvan Scheme<span class="count">2</span></summary>
+    <p class="note">Government of Tamil Nadu / Tamil Nadu Skill Development Corporation.</p>
+    <ul>
+      <li>Certificate of Achievement – Front-end Technologies</li>
+      <li>English Language Skills for Employability</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>HCL &amp; GUVI<span class="count">8</span></summary>
+    <ul>
+      <li>Kickstart Your Full Stack Career with Right Tools and Right Skills</li>
+      <li>From Campus to Code: Your Full Stack Path to Getting Placed at Top Product Companies</li>
+      <li>How to Get Started with DevOps Without Learning Complex Code</li>
+      <li>Create a True App in 60 Minutes</li>
+      <li>90-Minute Generative AI Workshop</li>
+      <li>Begin Your Full Stack Journey</li>
+      <li>Full Stack with AI Cursor and Tools</li>
+      <li>Become a Pro in Full Stack</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>NIM Academy<span class="count">1</span></summary>
+    <ul><li>Webinar – AI Agents Architecture</li></ul>
+  </details>
+
+  <details>
+    <summary>GUVI<span class="count">1</span></summary>
+    <ul><li>Webinar – Vibe Check with Generative AI Every Student Should Know</li></ul>
+  </details>
+
+  <details>
+    <summary>VLSI webinar<span class="count">1</span></summary>
+    <ul><li>VLSI Design, Tools and Career Opportunities</li></ul>
+  </details>
+
+  <details>
+    <summary>HP LIFE / HP Foundation<span class="count">3</span></summary>
+    <ul>
+      <li>Data Science for Analytics – Certificate of Completion</li>
+      <li>Critical Thinking in the AI Era</li>
+      <li>Professional Network for Career Growth</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Applied Cybersecurity Programme<span class="count">1</span></summary>
+    <ul><li>Certificate of Participation – Hands-on Skill Development Programme. Topic: Applied Cyber Security and Sketcher Solutions</li></ul>
+  </details>
+
+  <details>
+    <summary>Microsoft – completion certificates<span class="count">14</span></summary>
+    <p class="note">Completed on September 1–2, 2026.</p>
+    <ul>
+      <li>Transform Your Everyday Business Processes with Agents</li>
+      <li>Enhance Your Productivity with Prebuilt Microsoft 365 Copilot Agents</li>
+      <li>Explore Prebuilt Microsoft Copilot Agents</li>
+      <li>Get Started with Agents</li>
+      <li>Build and Manage an Agent</li>
+      <li>Share and Use Agents</li>
+      <li>AI Fluency</li>
+      <li>Get Started with Microsoft Copilot</li>
+      <li>Explore AI Basics</li>
+      <li>Explore Generative AI</li>
+      <li>Explore Internet Search and Beyond</li>
+      <li>Explore Responsible AI</li>
+      <li>Explore AI for All</li>
+      <li>Boost Your Productivity with Microsoft Copilot</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>SkillInf – internship offer letters<span class="count">2</span></summary>
+    <p class="note">Offer letters received. Internship completion is not confirmed.</p>
+    <ul>
+      <li>One-Month Free Online Internship Offer Letter – Cybersecurity</li>
+      <li>One-Month Free Online Internship Offer Letter – Full Stack Web Development</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>Hindi language qualifications<span class="count">2</span></summary>
+    <ul>
+      <li>Parichay</li>
+      <li>Rashtrabhasha Praveen Uttarardh – Dakshina Bharat Hindi Prachar Sabha (DBHPS)</li>
+    </ul>
+  </details>
+
+  <p class="total">Total: 57 records, including certifications, course completions, internships, internship offers, webinars, workshops, an industrial visit, a paper presentation, achievements and language qualifications.</p>
 </section>
 
-<section>
-  <h2>Highlights</h2>
-  <ul>
-    <li>Academic Excellence Award, first year</li>
-    <li>Presented a paper at a national-level technical symposium</li>
-    <li>Hands-on Applied Cybersecurity skill program, 2026</li>
-  </ul>
+<section id="languages">
+  <h2>Languages</h2>
+  <div class="chips">
+    <span>Tamil</span><span>English</span><span>Malayalam</span><span>Hindi (Rashtrabhasha Praveen Uttarardh)</span>
+  </div>
 </section>
 
 </main>
@@ -111,5 +416,16 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap">© 2026 Jofina P J</div>
 </footer>
 
+<script>
+  (function () {
+    var all = function () { return document.querySelectorAll("#certifications details"); };
+    document.getElementById("expand").addEventListener("click", function () {
+      all().forEach(function (d) { d.open = true; });
+    });
+    document.getElementById("collapse").addEventListener("click", function () {
+      all().forEach(function (d) { d.open = false; });
+    });
+  })();
+</script>
 </body>
-</html>
+  </html>
